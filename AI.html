@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Más de 200 herramientas de IA</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --card2:#0f1730;
+      --text:#e9eeff;
+      --muted:#a9b3d6;
+      --border:#22305f;
+      --accent:#7c5cff;
+      --accent2:#23c9ff;
+      --good:#2be4a7;
+      --warn:#ffcc66;
+      --shadow: 0 18px 40px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 15% -10%, rgba(124,92,255,.35), transparent 60%),
+                  radial-gradient(900px 700px at 90% 0%, rgba(35,201,255,.25), transparent 55%),
+                  radial-gradient(900px 700px at 50% 110%, rgba(43,228,167,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+    }
+
+    a{color:inherit; text-decoration:none}
+
+    .wrap{max-width:1180px; margin:0 auto; padding:28px 18px 46px}
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:flex-end;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      padding:10px 4px 18px;
+    }
+
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(22px, 2.4vw, 34px);
+      letter-spacing:.2px;
+    }
+
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      max-width:780px;
+      line-height:1.4;
+      font-size:14px;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .search{
+      position:relative;
+      min-width:min(520px, 92vw);
+    }
+
+    .search input{
+      width:100%;
+      padding:12px 12px 12px 40px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(18,26,51,.78);
+      color:var(--text);
+      outline:none;
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+      transition: .18s ease;
+    }
+    .search input:focus{
+      border-color: rgba(124,92,255,.7);
+      box-shadow: 0 0 0 4px rgba(124,92,255,.18);
+    }
+
+    .search .icon{
+      position:absolute;
+      left:12px;
+      top:50%;
+      transform:translateY(-50%);
+      width:18px;
+      height:18px;
+      opacity:.9;
+      color:var(--muted);
+    }
+
+    .pillbar{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin:14px 4px 22px;
+    }
+
+    .pill{
+      padding:8px 10px;
+      border:1px solid var(--border);
+      background: rgba(18,26,51,.6);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:12px;
+      cursor:pointer;
+      transition:.15s ease;
+      user-select:none;
+    }
+    .pill:hover{border-color: rgba(35,201,255,.55); color:var(--text)}
+    .pill.active{
+      border-color: rgba(124,92,255,.75);
+      background: linear-gradient(135deg, rgba(124,92,255,.25), rgba(35,201,255,.12));
+      color:var(--text);
+    }
+
+    .stats{
+      margin-left:auto;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .btn{
+      padding:9px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(18,26,51,.7);
+      color:var(--text);
+      font-size:12px;
+      cursor:pointer;
+      transition:.15s ease;
+    }
+    .btn:hover{border-color: rgba(43,228,167,.6)}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+
+    .cat{
+      grid-column: span 6;
+      background: linear-gradient(180deg, rgba(18,26,51,.85), rgba(15,23,48,.78));
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:16px 16px 12px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cat::before{
+      content:"";
+      position:absolute;
+      inset:-40px -60px auto auto;
+      width:200px;
+      height:200px;
+      background: radial-gradient(circle at 30% 30%, rgba(124,92,255,.22), transparent 60%);
+      transform: rotate(15deg);
+      pointer-events:none;
+    }
+
+    .cathead{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .cat h2{
+      margin:0;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+
+    .badge{
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid var(--border);
+      background: rgba(11,16,32,.35);
+      padding:6px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+
+    .tools{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .tool{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 10px;
+      border-radius:14px;
+      border:1px solid rgba(34,48,95,.9);
+      background: rgba(11,16,32,.35);
+      color:var(--text);
+      font-size:13px;
+      transition:.14s ease;
+    }
+
+    .tool:hover{
+      transform: translateY(-1px);
+      border-color: rgba(35,201,255,.55);
+      background: rgba(11,16,32,.5);
+    }
+
+    .dot{
+      width:8px;
+      height:8px;
+      border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,92,255,.12);
+      flex:0 0 auto;
+    }
+
+    .tool[data-haslink="true"] .dot{background: var(--good); box-shadow: 0 0 0 3px rgba(43,228,167,.12)}
+
+    .footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.5;
+      padding:10px 4px 0;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .hint{
+      opacity:.95;
+    }
+
+    @media (max-width: 980px){
+      .cat{grid-column: span 12;}
+      .search{min-width:min(740px, 92vw)}
+    }
+
+    @media (max-width: 520px){
+      .badge{display:none}
+      .tool{width:100%; justify-content:space-between}
+      .tools{gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Más de 200 herramientas de IA</h1>
+        <p class="subtitle">Explora por categoría. Usa el buscador para encontrar herramientas por nombre. Haz clic en las que tienen enlace.</p>
+      </div>
+      <div class="controls">
+        <div class="search" aria-label="Buscar herramientas">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="q" type="search" placeholder="Buscar: ChatGPT, Canva, Zapier, Copilot…" autocomplete="off" />
+        </div>
+        <button class="btn" id="clear">Limpiar</button>
+      </div>
+    </header>
+
+    <div class="pillbar" id="pillbar">
+      <!-- pills injected -->
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <main class="grid" id="grid"></main>
+
+    <div class="footer">
+   <!--  <div class="hint">Tip: Puedes copiar este archivo como <strong>index.html</strong> y abrirlo en tu navegador.</div>
+      <div class="hint">* Lista basada en tu contenido; puedes editar enlaces y agregar más herramientas cuando quieras.</div>
+    </div>-->
+  </div>
+
+<script>
+  // Data
+  const CATEGORIES = [
+    { id:"research", name:"Research", tools:[
+      {name:"ChatGPT", url:"https://chat.openai.com"},
+      {name:"DeepSeek", url:"https://www.deepseek.com/en/"},      
+      {name:"Perplexity", url:"https://www.perplexity.ai"},
+      {name:"Gemini", url:"https://gemini.google.com"},
+      {name:"Consensus", url:"https://consensus.app"},
+      {name:"Elicit", url:"https://elicit.com"}
+    ]},
+    { id:"presentation", name:"Presentation", tools:[
+      {name:"Gamma AI", url:"https://gamma.app"},
+      {name:"Decktopus", url:"https://www.decktopus.com"},
+      {name:"Slides AI", url:"https://www.slidesai.io"},
+      {name:"Beautiful AI", url:"https://www.beautiful.ai"},
+      {name:"Tome AI", url:"https://tome.app"}
+    ]},
+    { id:"productivity", name:"Productivity", tools:[
+      {name:"Gamma", url:"https://gamma.app"},
+      {name:"Notion AI", url:"https://www.notion.so/product/ai"},
+      {name:"Motion", url:"https://www.usemotion.com"},
+      {name:"Taskade", url:"https://www.taskade.com"},
+      {name:"ClickUp AI", url:"https://clickup.com/ai"}
+    ]},
+    { id:"writing", name:"Writing", tools:[
+      {name:"Jasper", url:"https://www.jasper.ai"},
+      {name:"Quillbot", url:"https://quillbot.com"},
+      {name:"Grammarly", url:"https://www.grammarly.com"},
+      {name:"Copy.ai", url:"https://www.copy.ai"},
+      {name:"Wordtune", url:"https://www.wordtune.com"}
+    ]},
+    { id:"video", name:"Video", tools:[
+      {name:"Runway", url:"https://runwayml.com"},
+      {name:"Kling", url:"https://klingai.com"},
+      {name:"InVideo", url:"https://invideo.io"},
+      {name:"HeyGen", url:"https://www.heygen.com"},
+      {name:"Pictory", url:"https://pictory.ai"}
+    ]},
+    { id:"meeting", name:"Meeting", tools:[
+      {name:"Otter", url:"https://otter.ai"},
+      {name:"Fireflies", url:"https://fireflies.ai"},
+      {name:"Tldv", url:"https://tldv.io"},
+      {name:"Avoma", url:"https://www.avoma.com"},
+      {name:"Fathom", url:"https://fathom.video"}
+    ]},
+    { id:"seo", name:"SEO", tools:[
+      {name:"VidIQ", url:"https://vidiq.com"},
+      {name:"Surfer SEO", url:"https://surferseo.com"},
+      {name:"Clearscope", url:"https://www.clearscope.io"},
+      {name:"Frase", url:"https://www.frase.io"},
+      {name:"Scalenut", url:"https://www.scalenut.com"}
+    ]},
+    { id:"image", name:"Image", tools:[
+      {name:"Midjourney", url:"https://www.midjourney.com"},
+      {name:"GPT-4o", url:"https://openai.com"},
+      {name:"Leonardo AI", url:"https://leonardo.ai"},
+      {name:"DALL·E", url:"https://openai.com/dall-e"},
+      {name:"Ideogram", url:"https://ideogram.ai"}
+    ]},
+    { id:"design", name:"Design", tools:[
+      {name:"Canva", url:"https://www.canva.com"},
+      {name:"Napkin", url:"https://www.napkin.ai/"},      
+      {name:"Figma AI", url:"https://www.figma.com"},
+      {name:"Uizard", url:"https://uizard.io"},
+      {name:"Looka", url:"https://looka.com"},
+      {name:"Brandmark", url:"https://brandmark.io"}
+    ]},
+    { id:"audio", name:"Audio", tools:[
+      {name:"ElevenLabs", url:"https://elevenlabs.io"},
+      {name:"Lovo AI", url:"https://lovo.ai"},
+      {name:"Murf AI", url:"https://murf.ai"},
+      {name:"Adobe Podcast", url:"https://podcast.adobe.com"},
+      {name:"Podcastle", url:"https://podcastle.ai"}
+    ]},
+    { id:"marketing", name:"Marketing", tools:[
+      {name:"AdCreative", url:"https://www.adcreative.ai"},
+      {name:"Pencil", url:"https://www.trypencil.com"},
+      {name:"Simplified", url:"https://simplified.com"},
+      {name:"HubSpot AI", url:"https://www.hubspot.com"},
+      {name:"Mailchimp AI", url:"https://mailchimp.com"}
+    ]},
+    { id:"startup", name:"Startup", tools:[
+      {name:"Ideas AI", url:"https://ideasai.com"},
+      {name:"Namelix", url:"https://namelix.com"},
+      {name:"Validator AI", url:"https://validatorai.com"},
+      {name:"Pitchgrade", url:"https://pitchgrade.com"},
+      {name:"Tome", url:"https://tome.app"}
+    ]},
+    { id:"social", name:"Social Media", tools:[
+      {name:"Tapilo", url:"https://taplio.com"},
+      {name:"Hypefury", url:"https://hypefury.com"},
+      {name:"Typefully", url:"https://typefully.com"},
+      {name:"TweetHunter", url:"https://tweethunter.io"},
+      {name:"Buffer AI", url:"https://buffer.com"}
+    ]},
+    { id:"coding", name:"Coding", tools:[
+      {name:"GitHub Copilot", url:"https://github.com/features/copilot"},
+      {name:"Claude", url:"https://claude.ai"},
+      {name:"Cursor", url:"https://cursor.sh"},
+      {name:"Codeium", url:"https://codeium.com"},
+      {name:"Replit AI", url:"https://replit.com"},
+     {name:"Tabnine", url:"https://www.tabnine.com"}
+    ]},
+    { id:"automation", name:"Automation", tools:[
+      {name:"Zapier", url:"https://zapier.com"},
+      {name:"Make", url:"https://www.make.com"},
+      {name:"Bardeen", url:"https://www.bardeen.ai"},
+      {name:"n8n", url:"https://n8n.io"},
+      {name:"AutoGPT", url:"https://github.com/Significant-Gravitas/Auto-GPT"}
+    ]},
+    { id:"analytics", name:"Analytics", tools:[
+      {name:"Power BI Copilot", url:"https://powerbi.microsoft.com"},
+      {name:"Tableau GPT", url:"https://www.tableau.com"},
+      {name:"Polymer", url:"https://www.polymersearch.com"},
+      {name:"Akkio", url:"https://www.akkio.com"},
+      {name:"MonkeyLearn", url:"https://monkeylearn.com"}
+    ]},
+    { id:"support", name:"Customer Support", tools:[
+      {name:"Intercom AI", url:"https://www.intercom.com"},
+      {name:"Zendesk AI", url:"https://www.zendesk.com"},
+      {name:"Tidio", url:"https://www.tidio.com"},
+      {name:"Freshdesk AI", url:"https://freshdesk.com"},
+      {name:"Forethought", url:"https://forethought.ai"}
+    ]},
+    { id:"sales", name:"Sales", tools:[
+      {name:"Apollo AI", url:"https://www.apollo.io"},
+      {name:"Gong", url:"https://www.gong.io"},
+      {name:"Clay", url:"https://clay.com"},
+      {name:"Lavender", url:"https://www.lavender.ai"},
+      {name:"Reply.io", url:"https://reply.io"}
+    ]},
+    { id:"finance", name:"Finance", tools:[
+      {name:"Vic.ai", url:"https://www.vic.ai"},
+      {name:"Truewind", url:"https://truewind.ai"},
+      {name:"Zeni", url:"https://www.zeni.ai"},
+      {name:"Pilot AI", url:"https://pilot.com"},
+      {name:"Grid AI", url:"https://grid.is"}
+    ]},
+    { id:"hr", name:"HR & Hiring", tools:[
+      {name:"HireEZ", url:"https://hireez.com"},
+      {name:"Pymetrics", url:"https://www.pymetrics.com"},
+      {name:"HireVue", url:"https://www.hirevue.com"},
+      {name:"Eightfold AI", url:"https://eightfold.ai"},
+      {name:"Fetcher AI", url:"https://fetcher.ai"}
+    ]},
+    { id:"education", name:"Education", tools:[
+      {name:"Khanmigo", url:"https://www.khanacademy.org/khan-labs"},
+      {name:"Quizgecko", url:"https://quizgecko.com"},
+      {name:"Coursebox AI", url:"https://coursebox.ai"},
+      {name:"Tutor AI", url:"https://tutorai.me"},
+      {name:"Scribe AI", url:"https://scribehow.com"}
+    ]},
+    { id:"imgedit", name:"Image Editing", tools:[
+      {name:"Remove.bg", url:"https://remove.bg"},
+      {name:"PhotoRoom", url:"https://www.photoroom.com"},
+      {name:"Pixlr AI", url:"https://pixlr.com"},
+      {name:"Fotor AI", url:"https://www.fotor.com"},
+      {name:"Clipdrop", url:"https://clipdrop.co"}
+    ]},
+    { id:"agents", name:"AI Agents", tools:[
+      {name:"AgentGPT", url:"https://agentgpt.reworkd.ai"},
+      {name:"AutoGen", url:"https://microsoft.github.io/autogen"},
+      {name:"CrewAI", url:"https://crewai.com"},
+      {name:"BabyAGI", url:"https://github.com/yoheinakajima/babyagi"},
+      {name:"MetaGPT", url:"https://github.com/geekan/MetaGPT"}
+    ]},
+    { id:"email", name:"Email", tools:[
+      {name:"Superhuman", url:"https://superhuman.com"},
+      {name:"Shortwave AI", url:"https://www.shortwave.com"},
+      {name:"Flowrite", url:"https://www.flowrite.com"},
+      {name:"Smartwriter", url:"https://www.smartwriter.ai"},
+      {name:"MailMaestro", url:"https://www.maestro.ai"}
+    ]},
+    { id:"docs", name:"Documentation", tools:[
+      {name:"Notion AI", url:"https://www.notion.so/product/ai"},
+      {name:"Slab AI", url:"https://slab.com"},
+      {name:"Tettra AI", url:"https://tettra.com"},
+      {name:"Confluence AI", url:"https://www.atlassian.com/software/confluence"},
+      {name:"Scribe", url:"https://scribehow.com"}
+    ]},
+    { id:"nocode", name:"No-Code", tools:[
+      {name:"Bubble", url:"https://bubble.io"},
+      {name:"Glide", url:"https://www.glideapps.com"},
+      {name:"Softr", url:"https://www.softr.io"},
+      {name:"Webflow AI", url:"https://webflow.com"},
+      {name:"Framer AI", url:"https://www.framer.com"}
+    ]},
+    { id:"ecom", name:"E-commerce", tools:[
+      {name:"Shopify Magic", url:"https://www.shopify.com/magic"},
+      {name:"Octane AI", url:"https://octaneai.com"},
+      {name:"Pencil", url:"https://www.trypencil.com"},
+      {name:"Clerk.io", url:"https://www.clerk.io"},
+      {name:"CopyMonkey", url:"https://copymonkey.ai"}
+    ]},
+    { id:"ads", name:"Ads", tools:[
+      {name:"AdCopy", url:"https://www.adcopy.ai"},
+      {name:"AdCreative", url:"https://www.adcreative.ai"},
+      {name:"Smartly.io", url:"https://smartly.io"},
+      {name:"Pencil", url:"https://www.trypencil.com"},
+      {name:"Revealbot", url:"https://revealbot.com"}
+    ]},
+    { id:"voice", name:"Voice", tools:[
+      {name:"Play.ht", url:"https://play.ht"},
+      {name:"Resemble AI", url:"https://www.resemble.ai"},
+      {name:"Voice AI", url:"https://voice.ai"},
+      {name:"Altered", url:"https://www.altered.ai"},
+      {name:"Cleanvoice", url:"https://cleanvoice.ai"}
+    ]},
+    { id:"aisearch", name:"AI Search", tools:[
+      {name:"Perplexity", url:"https://www.perplexity.ai"},
+      {name:"YouChat", url:"https://you.com"},
+      {name:"Brave Search AI", url:"https://search.brave.com"},
+      {name:"Andi", url:"https://andisearch.com"},
+      {name:"Komo AI", url:"https://komo.ai"}
+    ]},
+    { id:"resume", name:"Resume", tools:[
+      {name:"Resume Worded", url:"https://resumeworded.com"},
+      {name:"Teal AI", url:"https://www.tealhq.com"},
+      {name:"Kickresume", url:"https://www.kickresume.com"},
+      {name:"Rezi", url:"https://www.rezi.ai"},
+      {name:"Enhancv", url:"https://enhancv.com"}
+    ]},
+    { id:"legal", name:"Legal", tools:[
+      {name:"Harvey AI", url:"https://www.harvey.ai"},
+      {name:"Spellbook", url:"https://www.spellbook.legal"},
+      {name:"DoNotPay", url:"https://donotpay.com"},
+      {name:"Lexion", url:"https://lexion.ai"},
+      {name:"Legal Robot", url:"https://legalrobot.com"}
+    ]},
+    { id:"product", name:"Product", tools:[
+      {name:"Productboard AI", url:"https://www.productboard.com"},
+      {name:"Canny AI", url:"https://canny.io"},
+      {name:"Aha AI", url:"https://www.aha.io"},
+      {name:"Craft.io", url:"https://www.craft.io"},
+      {name:"UserLeap", url:"https://userleap.com"}
+    ]},
+    { id:"ux", name:"UX Research", tools:[
+      {name:"Maze", url:"https://maze.co"},
+      {name:"Hotjar AI", url:"https://www.hotjar.com"},
+      {name:"Useberry", url:"https://www.useberry.com"},
+      {name:"Optimal AI", url:"https://www.optimalworkshop.com"},
+      {name:"UserTesting AI", url:"https://www.usertesting.com"}
+    ]},
+    { id:"scheduling", name:"Scheduling", tools:[
+      {name:"Calendly AI", url:"https://calendly.com"},
+      {name:"Clockwise", url:"https://www.getclockwise.com"},
+      {name:"Reclaim", url:"https://reclaim.ai"},
+      {name:"Motion", url:"https://www.usemotion.com"},
+      {name:"Sunsama", url:"https://sunsama.com"}
+    ]},
+    { id:"transcription", name:"Transcription", tools:[
+      {name:"Whisper", url:"https://openai.com/research/whisper"},
+      {name:"Sonix", url:"https://sonix.ai"},
+      {name:"Trint", url:"https://trint.com"},
+      {name:"Descript", url:"https://www.descript.com"},
+      {name:"Happy Scribe", url:"https://www.happyscribe.com"}
+    ]},
+    { id:"dataclean", name:"Data Cleaning", tools:[
+      {name:"OpenRefine", url:"https://openrefine.org"},
+      {name:"Trifacta", url:"https://www.trifacta.com"},
+      {name:"Alteryx AI", url:"https://www.alteryx.com"},
+      {name:"Dataiku", url:"https://www.dataiku.com"},
+      {name:"Talend AI", url:"https://www.talend.com"}
+    ]},
+    { id:"chatbots", name:"Chatbots", tools:[
+      {name:"Botpress", url:"https://botpress.com"},
+      {name:"ManyChat", url:"https://manychat.com"},
+      {name:"Tidio", url:"https://www.tidio.com"},
+      {name:"Drift", url:"https://www.drift.com"},
+      {name:"Landbot", url:"https://landbot.io"}
+    ]},
+    { id:"cyber", name:"Cybersecurity", tools:[
+      {name:"Darktrace", url:"https://www.darktrace.com"},
+      {name:"Vectra AI", url:"https://www.vectra.ai"},
+      {name:"CrowdStrike", url:"https://www.crowdstrike.com"},
+      {name:"SentinelOne", url:"https://www.sentinelone.com"},
+      {name:"Abnormal AI", url:"https://abnormalsecurity.com"}
+    ]},
+    { id:"kb", name:"Knowledge Base", tools:[
+      {name:"Glean", url:"https://www.glean.com"},
+      {name:"Slite AI", url:"https://slite.com"},
+      {name:"Guru", url:"https://www.getguru.com"},
+      {name:"Obsidian AI", url:"https://obsidian.md"},
+      {name:"Mem ai", url:"https://mem.ai"}
+    ]}
+  ];
+
+  const els = {
+    grid: document.getElementById('grid'),
+    q: document.getElementById('q'),
+    clear: document.getElementById('clear'),
+    pillbar: document.getElementById('pillbar'),
+    stats: document.getElementById('stats'),
+  };
+
+  let activeCategory = 'all';
+
+  function normalize(s){
+    return (s || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu,'');
+  }
+
+  function toolToHTML(tool){
+    const hasLink = !!tool.url;
+    const attrs = `class="tool" data-haslink="${hasLink}" data-name="${normalize(tool.name)}"`;
+    const inner = `<span class="dot" aria-hidden="true"></span><span>${tool.name}</span>${hasLink ? '<span style="color:var(--muted);font-size:12px">↗</span>' : ''}`;
+    return hasLink
+      ? `<a ${attrs} href="${tool.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+      : `<span ${attrs}>${inner}</span>`;
+  }
+
+  function categoryToHTML(cat){
+    const toolsHTML = cat.tools.map(toolToHTML).join('');
+    return `
+      <section class="cat" data-cat="${cat.id}" data-catname="${normalize(cat.name)}">
+        <div class="cathead">
+          <h2>${cat.name}</h2>
+          <span class="badge">${cat.tools.length} herramientas</span>
+        </div>
+        <div class="tools">${toolsHTML}</div>
+      </section>
+    `;
+  }
+
+  function renderPills(){
+    const pills = [
+      { id:'all', name:'Todas' },
+      ...CATEGORIES.map(c => ({id:c.id, name:c.name}))
+    ];
+
+    // Clear existing pills (keep stats node, we'll re-append)
+    els.pillbar.innerHTML = '';
+
+    pills.forEach(p => {
+      const b = document.createElement('button');
+      b.className = 'pill' + (p.id === activeCategory ? ' active' : '');
+      b.type = 'button';
+      b.textContent = p.name;
+      b.addEventListener('click', () => {
+        activeCategory = p.id;
+        renderPills();
+        applyFilters();
+      });
+      els.pillbar.appendChild(b);
+    });
+
+    els.pillbar.appendChild(els.stats);
+  }
+
+  function renderGrid(){
+    els.grid.innerHTML = CATEGORIES.map(categoryToHTML).join('');
+  }
+
+  function applyFilters(){
+    const q = normalize(els.q.value.trim());
+
+    const sections = [...els.grid.querySelectorAll('.cat')];
+    let visibleCats = 0;
+    let visibleTools = 0;
+
+    sections.forEach(sec => {
+      const catId = sec.getAttribute('data-cat');
+      const catOk = activeCategory === 'all' || activeCategory === catId;
+
+      const tools = [...sec.querySelectorAll('.tool')];
+      let anyToolVisible = false;
+
+      tools.forEach(t => {
+        const name = t.getAttribute('data-name') || '';
+        const ok = (!q || name.includes(q)) && catOk;
+        t.style.display = ok ? '' : 'none';
+        if (ok){ anyToolVisible = true; visibleTools++; }
+      });
+
+      sec.style.display = anyToolVisible ? '' : 'none';
+      if (anyToolVisible) visibleCats++;
+    });
+
+    const totalTools = CATEGORIES.reduce((sum,c)=>sum+c.tools.length,0);
+    els.stats.textContent = `${visibleTools} / ${totalTools} herramientas • ${visibleCats} categorías visibles`;
+  }
+
+  // Init
+  renderGrid();
+  renderPills();
+  applyFilters();
+
+  els.q.addEventListener('input', applyFilters);
+  els.clear.addEventListener('click', () => {
+    els.q.value = '';
+    activeCategory = 'all';
+    renderPills();
+    applyFilters();
+    els.q.focus();
+  });
+
+  // Keyboard shortcut: / to focus search
+  window.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== els.q){
+      e.preventDefault();
+      els.q.focus();
+    }
+  });
+</script>
+</body>
+</html>
